@@ -1,18 +1,17 @@
 import random
 def get_numbers_ticket(min, max, quantity):
-	if not (1 <= min <= 1000 and 1 <= max <= 1000):
+	if not (1 <= min <= max <= 1000):
 		return []
-	if min > max:
+	if not (1 <= quantity <= max - min + 1):
 		return []
-	if not (min <= quantity <= max - min + 1):
-		return []
-	passwinnings = []
-	while len(passwinnings) < quantity:
-		rand_item = random.randint(min, max)
-		if rand_item not in passwinnings:
-			passwinnings.append(rand_item)
-	return sorted(passwinnings)
+	numbers = random.sample(range(min, max), quantity)
+  
+	return sorted(numbers)
 
-winning_numbers = get_numbers_ticket(1, 10, 3)
+winning_numbers = get_numbers_ticket(10, 20, 5)
 
 print("Выигрышые числа:", winning_numbers)
+
+# К этому заданию следующая претензия:
+# 2. Майже правильно. Але Ви трохи неправильно зрозуміли умову.“quantity - кількість чисел, які потрібно вибрати (значення між min і max).”Це числа мають бути між min і max, а не quantity. Наприклад, 10, 20, 5 - це коректні вхідні дані.
+# Претензия ясна, так как была одна лишняя проверка ломавшая код
